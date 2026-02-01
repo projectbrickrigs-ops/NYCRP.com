@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>New York City Roleplay | ER:LC</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Orbitron', sans-serif;
+        color: white;
+        text-align: center;
+        transition: background 3s ease;
+        background:
+            linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)),
+            url("https://images.unsplash.com/photo-1549924231-f129b911e442");
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+    }
+
+    /* NAVBAR */
+    nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 30px;
+        background: rgba(0,0,0,0.7);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        backdrop-filter: blur(5px);
+    }
+
+    nav .logo {
+        font-size: 22px;
+        color: #1e90ff;
+        text-shadow: 0 0 10px #1e90ff;
+    }
+
+    nav a {
+        color: white;
+        text-decoration: none;
+        margin: 0 15px;
+        font-size: 14px;
+        transition: 0.3s;
+    }
+
+    nav a:hover {
+        color: #1e90ff;
+        text-shadow: 0 0 8px #1e90ff;
+    }
+
+    nav button {
+        background: #1e90ff;
+        border: none;
+        color: white;
+        padding: 8px 14px;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+
+    header {
+        padding: 90px 20px;
+    }
+
+    header h1 {
+        font-size: 55px;
+        margin-bottom: 10px;
+        text-shadow:
+            0 0 5px #1e90ff,
+            0 0 15px #1e90ff,
+            0 0 30px #1e90ff;
+    }
+
+    header p {
+        font-size: 20px;
+        opacity: 0.95;
+    }
+
+    .buttons {
+        margin-top: 35px;
+    }
+
+    .buttons a, .buttons button {
+        margin: 10px;
+        padding: 15px 35px;
+        font-size: 16px;
+        border-radius: 8px;
+        border: none;
+        text-decoration: none;
+        color: white;
+        background: #1e90ff;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .buttons a:hover {
+        transform: scale(1.05);
+        box-shadow: 0 0 15px #1e90ff;
+    }
+
+    .coming-soon {
+        background: #555 !important;
+        cursor: not-allowed;
+    }
+
+    .section {
+        max-width: 900px;
+        margin: 60px auto;
+        padding: 35px;
+        background: rgba(0,0,0,0.6);
+        border-radius: 16px;
+        box-shadow: 0 0 25px rgba(0,0,0,0.8);
+    }
+
+    footer {
+        padding: 20px;
+        background: rgba(0,0,0,0.8);
+        font-size: 14px;
+        opacity: 0.8;
+    }
+
+    audio {
+        display: none;
+    }
+</style>
+</head>
+<body>
+
+<!-- MUSIC -->
+<audio id="bgMusic" autoplay loop>
+    <source src="midnight-city.mp3" type="audio/mpeg">
+</audio>
+
+<!-- NAVBAR -->
+<nav>
+    <div class="logo">NYC RP</div>
+    <div>
+        <a href="#">Home</a>
+        <a href="#about">About</a>
+        <a href="https://discord.gg/tS4as3ZVry" target="_blank">Discord</a>
+        <button onclick="toggleMusic()">🔊</button>
+    </div>
+</nav>
+
+<header>
+    <h1>New York City Roleplay</h1>
+    <p>Emergency Response: Liberty County</p>
+
+    <div class="buttons">
+        <a href="https://discord.gg/tS4as3ZVry" target="_blank">Join Our Discord</a>
+        <button class="coming-soon">Shop – Coming Soon</button>
+        <button class="coming-soon">Hop – Coming Soon</button>
+    </div>
+</header>
+
+<div class="section" id="about">
+    <h2>About Our Server</h2>
+    <p>
+        New York City Roleplay is a high-quality ER:LC server focused on realism,
+        professionalism, and immersive roleplay.
+        <br><br>
+        Featuring trained law enforcement, fire & EMS departments,
+        structured sessions, and a friendly community —
+        NYC RP delivers the real city experience.
+    </p>
+</div>
+
+<footer>
+    © 2026 New York City Roleplay | All Rights Reserved
+</footer>
+
+<script>
+    /* MUSIC TOGGLE */
+    const music = document.getElementById("bgMusic");
+    let isMuted = false;
+
+    function toggleMusic() {
+        isMuted = !isMuted;
+        music.muted = isMuted;
+    }
+
+    /* NIGHT → DAY CYCLE */
+    let isNight = true;
+
+    setInterval(() => {
+        if (isNight) {
+            document.body.style.background =
+                "linear-gradient(rgba(255,255,255,0.3), rgba(255,255,255,0.3)), url('https://images.unsplash.com/photo-1505765050516-f72dcac9c60e')";
+        } else {
+            document.body.style.background =
+                "linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)), url('https://images.unsplash.com/photo-1549924231-f129b911e442')";
+        }
+
+        document.body.style.backgroundSize = "cover";
+        document.body.style.backgroundPosition = "center";
+        document.body.style.backgroundAttachment = "fixed";
+
+        isNight = !isNight;
+    }, 15000); // switch every 15 seconds
+</script>
+
+</body>
+</html>
